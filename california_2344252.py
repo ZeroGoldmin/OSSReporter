@@ -13,12 +13,14 @@ california = datasets.fetch_california_housing()
 print(california)
 
 # train/test split
+import random
 from sklearn.model_selection import train_test_split
 
 X = california.data
 y = california.target
 
-X_train,X_test,y_train,y_test = train_test_split(X,y,test_size=0.9,random_state=4)    #(10:90)으로 분할
+test_states = random.randint(1, 9999)
+X_train,X_test,y_train,y_test = train_test_split(X,y,test_size=0.2,random_state=test_states)    #(80:20)으로 분할
 print(X_train.shape)
 print(X_test.shape)
 
@@ -33,5 +35,5 @@ from sklearn import metrics
 
 mse = metrics.mean_squared_error(y_test, y_pred)
 
-print(f"MSE(오차): {mse:.4f}")
+print(f"random_state: {test_states}, MSE(오차): {mse:.4f}")
 
